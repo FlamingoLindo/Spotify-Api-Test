@@ -1,0 +1,14 @@
+{
+    "version": "0.2",
+    "ignorePaths": [
+        ".gitignore",
+        ".env"
+    ],
+    "dictionaryDefinitions": [],
+    "dictionaries": [],
+    "words": [
+        "dotenv"
+    ],
+    "ignoreWords": [],
+    "import": []
+}
