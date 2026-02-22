@@ -76,17 +76,21 @@ def get_oauth2():
     scope = [
         "user-read-private",
         "user-read-email",
-        "user-read-playback-state"
+        "user-read-playback-state",
+        "user-modify-playback-state",
+        "user-read-currently-playing",
+        "playlist-modify-public",
+        "playlist-modify-private",
+        "playlist-read-private"
     ]
     spotify = OAuth2Session(client_id, scope=scope, redirect_uri=callback_url)
 
-    # Redirect user to Spotify for authorization
     authorization_url, _state = spotify.authorization_url(auth_url)
     print('Please go here and authorize: ', authorization_url)
-    # Get the authorization verifier code from the callback url
+
     redirect_response = input('\n\nPaste the full redirect URL here: ')
     auth = HTTPBasicAuth(client_id, client_secret)
-    # Fetch the access token
+
     token = spotify.fetch_token(access_token_url, auth=auth,
                                 authorization_response=redirect_response)
-    return token
+    return token["access_token"]

@@ -5,10 +5,9 @@
     """
 
 import requests
-from spotify.connect import get_token
 
 
-def search(query):
+def search(query: str, token: str):
     """_summary_
 
     Args:
@@ -17,7 +16,6 @@ def search(query):
     Returns:
         _type_: _description_
     """
-    token = get_token()
     response = requests.get(
         "https://api.spotify.com/v1/search",
         headers={"Authorization": f"Bearer {token}"},
