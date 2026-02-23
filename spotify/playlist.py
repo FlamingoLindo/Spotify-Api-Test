@@ -9,26 +9,30 @@ def get_playlist(oauth2: str, playlist_id: str):
 
     Args:
         oauth2 (str): _description_
-
-    Raises:
-        IndexError: _description_
+        playlist_id (str): _description_
 
     Returns:
         _type_: _description_
     """
-    # playlist_id = os.getenv("PLAYLIST_ID")
+    tracks = []
+    url = f"https://api.spotify.com/v1/playlists/{playlist_id}/items"
+    params = {"fields": "next,items(item(uri))", "limit": 12}
 
-    response = requests.get(
-        f"https://api.spotify.com/v1/playlists/{playlist_id}/items",
-        headers={"Authorization": f"Bearer {oauth2}"},
-        params={"fields": "items(item(uri))", "limit": 50},
-        timeout=1
-    )
+    while url is not None:
+        response = requests.get(
+            url,
+            headers={"Authorization": f"Bearer {oauth2}"},
+            params=params,
+            timeout=1
+        )
+        data = response.json()
+        print(data)
 
-    data = response.json()
+        tracks += [item["item"]["uri"]
+                   for item in data["items"] if item.get("item") is not None]
 
-    tracks = [item["item"]["uri"]
-              for item in data["items"] if item.get("item") is not None]
+        url = data["next"]
+        params = None
 
     if not tracks:
         return IndexError("There are no tracks in this playlist!")
