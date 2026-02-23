@@ -1,7 +1,7 @@
 ## Currently in Development
 **Branch:** main  
-**Commit:** fix: README update workflow to dynamically reference the current branch and commit details  
+**Commit:** Merge branch 'main' of https://github.com/FlamingoLindo/Spotify-Api-Test  
 **Description:**   
-**Commit ID:** `aabcbf0`  
-[View Branch](https://github.com/FlamingoLindo/Spotify-Api-Test/tree/main) | [View Commit](https://github.com/FlamingoLindo/Spotify-Api-Test/commit/aabcbf07987b036d3fee6da0322ecab22515dcbb)
+**Commit ID:** `d2b44c0`  
+[View Branch](https://github.com/FlamingoLindo/Spotify-Api-Test/tree/main) | [View Commit](https://github.com/FlamingoLindo/Spotify-Api-Test/commit/d2b44c0e42b7245560e95c410d1850bde9888849)
 ---
